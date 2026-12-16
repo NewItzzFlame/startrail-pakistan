@@ -18,7 +18,5 @@ StarTrail Pakistan offers guided night-sky tours and telescope rentals. The site
 - pages/gallery.html: Gallery
 
 ## Live Site
-(add URL after deployment)
 
 ## Project Board
-(add URL)
