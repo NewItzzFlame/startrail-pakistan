@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour Packages | StarTrail Pakistan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Consistent Header & Navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="logo">StarTrail <span>Pakistan</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html" class="active">Packages</a></li>
+        <li><a href="booking.html">Book a Trip</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Tour Packages &amp; Schedule</h1>
+        <p>Compare our guided night-sky expeditions by region, duration, difficulty, and price.</p>
+      </div>
+    </section>
+
+    <!-- Primary HTML Table with JavaScript Filter -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Available 2026 Packages</h2>
+          <p>Filter the table below by trip difficulty level.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" data-filter="all">All Packages</button>
+          <button type="button" class="filter-btn" data-filter="easy">Easy</button>
+          <button type="button" class="filter-btn" data-filter="moderate">Moderate</button>
+          <button type="button" class="filter-btn" data-filter="challenging">Challenging</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="packages-table">
+            <thead>
+              <tr>
+                <th>Package Name</th>
+                <th>Region</th>
+                <th>Duration</th>
+                <th>Difficulty</th>
+                <th>Best Season</th>
+                <th>Price (PKR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-difficulty="easy">
+                <td>Hunza Starlight Weekend</td>
+                <td>Gilgit-Baltistan</td>
+                <td>3 Days / 2 Nights</td>
+                <td><span class="badge badge-easy">Easy</span></td>
+                <td>May – Oct</td>
+                <td>28,000</td>
+              </tr>
+              <tr data-difficulty="easy">
+                <td>Passu Night Photography Camp</td>
+                <td>Upper Hunza</td>
+                <td>4 Days / 3 Nights</td>
+                <td><span class="badge badge-easy">Easy</span></td>
+                <td>May – Oct</td>
+                <td>36,500</td>
+              </tr>
+              <tr data-difficulty="moderate">
+                <td>Deosai Milky Way Safari</td>
+                <td>Skardu</td>
+                <td>4 Days / 3 Nights</td>
+                <td><span class="badge badge-moderate">Moderate</span></td>
+                <td>Jun – Sep</td>
+                <td>42,000</td>
+              </tr>
+              <tr data-difficulty="moderate">
+                <td>Fairy Meadows Alpine Camp</td>
+                <td>Diamer</td>
+                <td>5 Days / 4 Nights</td>
+                <td><span class="badge badge-moderate">Moderate</span></td>
+                <td>May – Sep</td>
+                <td>48,000</td>
+              </tr>
+              <tr data-difficulty="challenging">
+                <td>Karakoram Dark-Sky Expedition</td>
+                <td>Hunza &amp; Khunjerab</td>
+                <td>7 Days / 6 Nights</td>
+                <td><span class="badge badge-challenging">Challenging</span></td>
+                <td>Jun – Aug</td>
+                <td>72,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secondary HTML Table: Sample Camp Itinerary -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-title">
+          <h2>Sample 3-Day Camp Itinerary</h2>
+          <p>Typical schedule for our Hunza Starlight Weekend trip.</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Morning</th>
+                <th>Afternoon</th>
+                <th>Night Activity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Day 1</td>
+                <td>Departure from Islamabad</td>
+                <td>Drive along Karakoram Highway</td>
+                <td>Arrival &amp; campfire briefing</td>
+              </tr>
+              <tr>
+                <td>Day 2</td>
+                <td>Breakfast &amp; local trail walk</td>
+                <td>Camera &amp; telescope setup workshop</td>
+                <td>Guided Milky Way stargazing session</td>
+              </tr>
+              <tr>
+                <td>Day 3</td>
+                <td>Sunrise viewpoint &amp; checkout</td>
+                <td>Return journey begins</td>
+                <td>Arrival back in Islamabad</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="booking.html" class="btn">Book Your Seat</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 StarTrail Pakistan. Built with HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Trip | StarTrail Pakistan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Consistent Header & Navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="logo">StarTrail <span>Pakistan</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="booking.html" class="active">Book a Trip</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Book Your Stargazing Trip</h1>
+        <p>Fill out this form to request a demo reservation. No personal data is stored or sent to a server.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="form-card">
+          <form id="booking-form" novalidate>
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+              <p class="error-msg" id="name-error">Please enter at least 3 characters for your name.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+              <p class="error-msg" id="email-error">Please enter a valid email address.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="tourPackage">Select Tour Package *</label>
+              <select id="tourPackage" name="tourPackage" required>
+                <option value="">-- Choose a package --</option>
+                <option value="Hunza Starlight Weekend">Hunza Starlight Weekend (PKR 28,000)</option>
+                <option value="Passu Night Photography Camp">Passu Night Photography Camp (PKR 36,500)</option>
+                <option value="Deosai Milky Way Safari">Deosai Milky Way Safari (PKR 42,000)</option>
+                <option value="Fairy Meadows Alpine Camp">Fairy Meadows Alpine Camp (PKR 48,000)</option>
+                <option value="Karakoram Dark-Sky Expedition">Karakoram Dark-Sky Expedition (PKR 72,000)</option>
+              </select>
+              <p class="error-msg" id="package-error">Please select a tour package.</p>
+            </div>
+
+            <div class="form-group">
+              <label>Trip Type *</label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="tripType" value="Group Tour" checked>
+                  Group Tour
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="tripType" value="Private Tour">
+                  Private Tour
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="tripType" value="Photography Camp">
+                  Photography Camp
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="travelDate">Preferred Start Date *</label>
+              <input type="date" id="travelDate" name="travelDate" required>
+              <p class="error-msg" id="date-error">Please choose a preferred start date.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="travelers">Number of Travelers</label>
+              <input type="number" id="travelers" name="travelers" min="1" max="15" value="1">
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Special Requests (Optional)</label>
+              <textarea id="notes" name="notes" rows="4" placeholder="Telescope rental, dietary notes, camera gear needs..."></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">Submit Booking Request</button>
+          </form>
+
+          <!-- Confirmation Message shown by JavaScript -->
+          <div class="form-message" id="form-message" role="status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 StarTrail Pakistan. Built with HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

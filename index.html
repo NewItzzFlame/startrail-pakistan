@@ -1,1 +1,131 @@
-<!-- Home page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StarTrail Pakistan | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Consistent Header & Navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">StarTrail <span>Pakistan</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="pages/destinations.html">Destinations</a></li>
+        <li><a href="pages/packages.html">Packages</a></li>
+        <li><a href="pages/booking.html">Book a Trip</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" style="background-image: url('images/hero-hunza-stars.jpg');">
+      <div class="container hero-content">
+        <span class="hero-tag">Astro-Tourism &amp; Night Sky Trails</span>
+        <h1>Explore the Stars Above Northern Pakistan</h1>
+        <p>
+          StarTrail Pakistan connects travelers, campers, and night-sky photographers
+          with the clearest stargazing trails across Hunza Valley, Deosai Plains,
+          and Fairy Meadows.
+        </p>
+        <div class="hero-actions">
+          <a href="pages/packages.html" class="btn">View Tour Packages</a>
+          <a href="pages/destinations.html" class="btn btn-outline">Explore Destinations</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Welcome to StarTrail Pakistan</h2>
+          <p>High altitudes, crisp mountain air, and minimal light pollution.</p>
+        </div>
+
+        <p style="max-width: 780px; margin: 0 auto; text-align: center; color: #cbd5e1;">
+          Pakistan is home to some of the world's highest mountain ranges and darkest
+          night skies. Our website helps beginners and adventure seekers discover top
+          stargazing destinations, compare tour packages and schedules, and submit a
+          booking request for guided overnight camps beneath the Milky Way.
+        </p>
+
+        <!-- Interactive JavaScript Feature: Stargazing Tip Generator -->
+        <div class="tip-box">
+          <h3>Quick Stargazing Tip</h3>
+          <p id="tip-text">Visit during a New Moon phase for the darkest skies and brightest Milky Way views.</p>
+          <button type="button" class="btn" id="tip-btn">Show Another Tip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Destinations Preview -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-title">
+          <h2>Featured Night Sky Spots</h2>
+          <p>A glimpse into our most popular stargazing trails.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <img src="images/passu-cones.jpg" alt="Starry twilight over Passu Cones in Hunza Valley">
+            <div class="card-body">
+              <h3>Passu Cones, Hunza</h3>
+              <p>Dramatic cathedral peaks set against deep blue twilight skies and crystal-clear river valleys.</p>
+              <span class="card-meta">Best Season: May – October</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/deosai-plains.jpg" alt="Deosai National Park plateau at sunset fading into night">
+            <div class="card-body">
+              <h3>Deosai Plains</h3>
+              <p>Known as the Land of Giants, offering wide 360-degree horizon views at over 4,100 meters.</p>
+              <span class="card-meta">Best Season: June – September</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/fairy-meadows.jpg" alt="Glowing wooden cabins under stars at Fairy Meadows">
+            <div class="card-body">
+              <h3>Fairy Meadows</h3>
+              <p>Cozy pine-forest cabins and alpine meadows facing the towering north face of Nanga Parbat.</p>
+              <span class="card-meta">Best Season: May – September</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Group Member Information (Mandatory on Home Page) -->
+    <section class="section">
+      <div class="container">
+        <div class="member-box">
+          <h3>Project Member Information</h3>
+          <ul class="member-list">
+            <li><strong>Project Title:</strong> StarTrail Pakistan</li>
+            <li><strong>Group Number &amp; Section:</strong> Group 3 / EE 25B</li>
+            <li><strong>Member 1 (Group Leader):</strong> Muhammad Mahad Yar Khan &mdash; Reg No: 260401017</li>
+            <li><strong>Member 2:</strong> Ushnah Babar &mdash; Reg No: 260401060</li>
+            <li><strong>Member 3:</strong> Ayesha Saqib &mdash; Reg No: 260401062</li>
+            <li><strong>Member 4:</strong> Zaryab Akhtar &mdash; Reg No: 260401049</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 StarTrail Pakistan. Built with HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
