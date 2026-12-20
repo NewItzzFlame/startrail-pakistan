@@ -1,1 +1,154 @@
-// Main JavaScript
+/* =========================================
+   StarTrail Pakistan - JavaScript Features
+   Authors: Group 3 (EE 25B) - See README.md
+   Includes:
+   1. Mobile navigation menu toggle
+   2. Stargazing tip generator (Home Page)
+   3. Tour difficulty table filter (Packages Page)
+   4. Booking form validation & confirmation (Booking Page)
+   ========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+  // 1. Mobile Navigation Toggle
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
+      navLinks.classList.toggle("active");
+    });
+  }
+
+  // 2. Random Stargazing Tip Generator (Home Page)
+  const tipBtn = document.getElementById("tip-btn");
+  const tipText = document.getElementById("tip-text");
+
+  if (tipBtn && tipText) {
+    const tips = [
+      "Visit during a New Moon phase for the darkest skies and brightest Milky Way views.",
+      "Let your eyes adjust to the dark for 20 minutes — avoid bright phone screens.",
+      "Pack thermal layers even in summer; nights in Deosai and Hunza drop close to freezing.",
+      "Use a red headlamp instead of a white flashlight so you preserve night vision.",
+      "Bring a sturdy tripod and set camera exposure to 15–20 seconds for crisp star photos.",
+      "Check cloud cover forecasts a day before heading to high-altitude viewpoints."
+    ];
+
+    let lastIndex = -1;
+
+    tipBtn.addEventListener("click", function () {
+      let randomIndex = Math.floor(Math.random() * tips.length);
+      if (randomIndex === lastIndex) {
+        randomIndex = (randomIndex + 1) % tips.length;
+      }
+      lastIndex = randomIndex;
+      tipText.textContent = tips[randomIndex];
+    });
+  }
+
+  // 3. Tour Package Filter (Packages Page)
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const tourRows = document.querySelectorAll("#packages-table tbody tr");
+
+  if (filterButtons.length > 0 && tourRows.length > 0) {
+    filterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        // Update active button state
+        filterButtons.forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+        button.classList.add("active");
+
+        const selected = button.getAttribute("data-filter");
+
+        // Show or hide table rows based on difficulty level
+        tourRows.forEach(function (row) {
+          const difficulty = row.getAttribute("data-difficulty");
+          if (selected === "all" || difficulty === selected) {
+            row.style.display = "";
+          } else {
+            row.style.display = "none";
+          }
+        });
+      });
+    });
+  }
+
+  // 4. Booking Form Validation & Confirmation (Booking Page)
+  const bookingForm = document.getElementById("booking-form");
+
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", function (event) {
+      event.preventDefault(); // Stop page reload (no backend required)
+
+      // Read input values
+      const fullName = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const tourPackage = document.getElementById("tourPackage").value;
+      const travelDate = document.getElementById("travelDate").value;
+      const travelers = document.getElementById("travelers").value;
+      const tripTypeInput = document.querySelector('input[name="tripType"]:checked');
+
+      // Error elements
+      const nameError = document.getElementById("name-error");
+      const emailError = document.getElementById("email-error");
+      const packageError = document.getElementById("package-error");
+      const dateError = document.getElementById("date-error");
+      const formMessage = document.getElementById("form-message");
+
+      // Reset previous errors and confirmation
+      nameError.style.display = "none";
+      emailError.style.display = "none";
+      packageError.style.display = "none";
+      dateError.style.display = "none";
+      formMessage.style.display = "none";
+
+      let isValid = true;
+
+      // Validate name
+      if (fullName.length < 3) {
+        nameError.style.display = "block";
+        isValid = false;
+      }
+
+      // Basic email format validation
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        emailError.style.display = "block";
+        isValid = false;
+      }
+
+      // Validate tour package selection
+      if (tourPackage === "") {
+        packageError.style.display = "block";
+        isValid = false;
+      }
+
+      // Validate travel date
+      if (travelDate === "") {
+        dateError.style.display = "block";
+        isValid = false;
+      }
+
+      // If all fields are valid, show confirmation message
+      if (isValid) {
+        const tripType = tripTypeInput ? tripTypeInput.value : "Group Tour";
+        formMessage.textContent =
+          "Thank you, " +
+          fullName +
+          "! Your " +
+          tripType +
+          " request for \"" +
+          tourPackage +
+          "\" (" +
+          travelers +
+          " traveler(s)) starting " +
+          travelDate +
+          " has been received. A demo confirmation would be sent to " +
+          email +
+          ".";
+        formMessage.style.display = "block";
+        bookingForm.reset();
+      }
+    });
+  }
+});
