@@ -592,3 +592,11 @@ tbody tr:hover {
   text-transform: uppercase;
   letter-spacing: 1px;
 }
+@media (max-width: 480px) {
+  .countdown-timer {
+    gap: 0.5rem;
+  }
+  .time-block span {
+    font-size: 1.4rem;
+  }
+}
