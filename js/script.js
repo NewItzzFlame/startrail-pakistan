@@ -151,4 +151,30 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+
+    // 5. Next Trip Countdown (Home Page)
+  const countdownTimer = document.getElementById("countdown-timer");
+
+  if (countdownTimer) {
+    const tripDate = new Date("2027-05-15T09:00:00");
+
+    const updateCountdown = function () {
+      const now = new Date();
+      const diff = tripDate - now; // difference in milliseconds
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = days;
+      document.getElementById("cd-hours").textContent = hours;
+      document.getElementById("cd-minutes").textContent = minutes;
+      document.getElementById("cd-seconds").textContent = seconds;
+    };
+
+    updateCountdown();
+  }
 });
+
+
