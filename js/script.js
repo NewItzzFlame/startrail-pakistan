@@ -158,9 +158,18 @@ document.addEventListener("DOMContentLoaded", function () {
   if (countdownTimer) {
     const tripDate = new Date("2027-05-15T09:00:00");
 
+        const pad = function (n) {
+      return String(n).padStart(2, "0");
+    };
+
     const updateCountdown = function () {
       const now = new Date();
-      const diff = tripDate - now; // difference in milliseconds
+      const diff = tripDate - now;
+
+      if (diff <= 0) {
+        countdownTimer.innerHTML = "<p>The trip has started!</p>";
+        return;
+      }
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
@@ -168,9 +177,9 @@ document.addEventListener("DOMContentLoaded", function () {
       const seconds = Math.floor((diff / 1000) % 60);
 
       document.getElementById("cd-days").textContent = days;
-      document.getElementById("cd-hours").textContent = hours;
-      document.getElementById("cd-minutes").textContent = minutes;
-      document.getElementById("cd-seconds").textContent = seconds;
+      document.getElementById("cd-hours").textContent = pad(hours);
+      document.getElementById("cd-minutes").textContent = pad(minutes);
+      document.getElementById("cd-seconds").textContent = pad(seconds);
     };
 
     updateCountdown();
