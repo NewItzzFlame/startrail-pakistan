@@ -75,10 +75,19 @@
                 </label>
               </div>
             </div>
+            <div class="form-group">
+    <label for="rental">Telescope Rental *</label>
+    <select id="rental" name="rental" required>
+        <option value="">-- Choose Rental Option --</option>
+        <option value="Telescope Only">Telescope Only</option>
+        <option value="Telescope + Accessories">Telescope + Accessories</option>
+        <option value="No Rental">No Rental</option>
+    </select>
+</div>
 
             <div class="form-group">
               <label for="travelDate">Preferred Start Date *</label>
-              <input type="date" id="travelDate" name="travelDate" required>
+              <input type="date" id="travelDate" name="travelDate" required>             
               <p class="error-msg" id="date-error">Please choose a preferred start date.</p>
             </div>
 
