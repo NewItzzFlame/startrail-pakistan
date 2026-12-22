@@ -73,84 +73,99 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 4. Booking Form Validation & Confirmation (Booking Page)
-  const bookingForm = document.getElementById("booking-form");
+// 4. Booking Form Validation & Confirmation (Booking Page)
+const bookingForm = document.getElementById("booking-form");
 
-  if (bookingForm) {
-    bookingForm.addEventListener("submit", function (event) {
-      event.preventDefault(); // Stop page reload (no backend required)
+if (bookingForm) {
+  const travelDateInput = document.getElementById("travelDate");
+  const rentalInput = document.getElementById("rental");
 
-      // Read input values
-      const fullName = document.getElementById("fullName").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const tourPackage = document.getElementById("tourPackage").value;
-      const travelDate = document.getElementById("travelDate").value;
-      const travelers = document.getElementById("travelers").value;
-      const tripTypeInput = document.querySelector('input[name="tripType"]:checked');
+  // Prevent selection of past dates
+  const today = new Date();
+  const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().split("T")[0];
 
-      // Error elements
-      const nameError = document.getElementById("name-error");
-      const emailError = document.getElementById("email-error");
-      const packageError = document.getElementById("package-error");
-      const dateError = document.getElementById("date-error");
-      const formMessage = document.getElementById("form-message");
+  travelDateInput.min = localToday;
 
-      // Reset previous errors and confirmation
-      nameError.style.display = "none";
-      emailError.style.display = "none";
-      packageError.style.display = "none";
-      dateError.style.display = "none";
-      formMessage.style.display = "none";
+  bookingForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-      let isValid = true;
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const tourPackage = document.getElementById("tourPackage").value;
+    const travelDate = travelDateInput.value;
+    const travelers = document.getElementById("travelers").value;
+    const rental = rentalInput.value;
+    const tripTypeInput = document.querySelector(
+      'input[name="tripType"]:checked'
+    );
 
-      // Validate name
-      if (fullName.length < 3) {
-        nameError.style.display = "block";
-        isValid = false;
-      }
+    const nameError = document.getElementById("name-error");
+    const emailError = document.getElementById("email-error");
+    const packageError = document.getElementById("package-error");
+    const dateError = document.getElementById("date-error");
+    const formMessage = document.getElementById("form-message");
 
-      // Basic email format validation
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(email)) {
-        emailError.style.display = "block";
-        isValid = false;
-      }
+    nameError.style.display = "none";
+    emailError.style.display = "none";
+    packageError.style.display = "none";
+    dateError.style.display = "none";
+    formMessage.style.display = "none";
 
-      // Validate tour package selection
-      if (tourPackage === "") {
-        packageError.style.display = "block";
-        isValid = false;
-      }
+    let isValid = true;
 
-      // Validate travel date
-      if (travelDate === "") {
-        dateError.style.display = "block";
-        isValid = false;
-      }
+    if (fullName.length < 3) {
+      nameError.style.display = "block";
+      isValid = false;
+    }
 
-      // If all fields are valid, show confirmation message
-      if (isValid) {
-        const tripType = tripTypeInput ? tripTypeInput.value : "Group Tour";
-        formMessage.textContent =
-          "Thank you, " +
-          fullName +
-          "! Your " +
-          tripType +
-          " request for \"" +
-          tourPackage +
-          "\" (" +
-          travelers +
-          " traveler(s)) starting " +
-          travelDate +
-          " has been received. A demo confirmation would be sent to " +
-          email +
-          ".";
-        formMessage.style.display = "block";
-        bookingForm.reset();
-      }
-    });
-  }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+      emailError.style.display = "block";
+      isValid = false;
+    }
+
+    if (tourPackage === "") {
+      packageError.style.display = "block";
+      isValid = false;
+    }
+
+    if (
+      travelDate === "" ||
+      travelDate < localToday
+    ) {
+      dateError.style.display = "block";
+      isValid = false;
+    }
+
+    if (rental === "") {
+      isValid = false;
+      alert("Please select a telescope rental option.");
+    }
+
+    if (isValid) {
+      const tripType = tripTypeInput
+        ? tripTypeInput.value
+        : "Group Tour";
+
+      formMessage.textContent =
+        "Thank you, " + fullName +
+        "! Your " + tripType +
+        " request for " + tourPackage +
+        " with " + rental +
+        " starting " + travelDate +
+        " for " + travelers +
+        " traveler(s) has been received. A demo confirmation would be sent to " +
+        email + ".";
+
+      formMessage.style.display = "block";
+      bookingForm.reset();
+      travelDateInput.min = localToday;
+    }
+  });
+}
 
     // 5. Next Trip Countdown (Home Page)
   const countdownTimer = document.getElementById("countdown-timer");
