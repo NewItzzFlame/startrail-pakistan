@@ -1,4 +1,4 @@
-/* =========================================
+/* ======================================
    StarTrail Pakistan - JavaScript Features
    Authors: Group 3 (EE 25B) - See README.md
    Includes:
@@ -6,7 +6,7 @@
    2. Stargazing tip generator (Home Page)
    3. Tour difficulty table filter (Packages Page)
    4. Booking form validation & confirmation (Booking Page)
-   ========================================= */
+   ====================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
   // 1. Mobile Navigation Toggle
