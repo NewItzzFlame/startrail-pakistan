@@ -18,6 +18,9 @@
   --border-subtle: rgba(241, 245, 249, 0.14);
   --radius: 10px;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --bg-darker: #070d1f;
+  --bg-table-head: #162447;
+  --danger-light: #fca5a5;
 }
 
 /* --- Reset & Base Styles --- */
@@ -53,6 +56,15 @@ a {
 
 a:hover {
   color: var(--accent-gold);
+}
+
+a:focus-visible,
+.btn:focus-visible,
+.btn-outline:focus-visible,
+.filter-btn:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
 }
 
 .container {
@@ -123,7 +135,7 @@ a:hover {
 .btn {
   display: inline-block;
   background-color: var(--accent-gold);
-  color: #0b132b;
+  color: var(--bg-dark);
   font-weight: 700;
   padding: 0.75rem 1.45rem;
   border-radius: 6px;
@@ -135,7 +147,7 @@ a:hover {
 
 .btn:hover {
   background-color: var(--accent-gold-hover);
-  color: #0b132b;
+  color: var(--bg-dark);
   transform: translateY(-1px);
 }
 
@@ -147,7 +159,7 @@ a:hover {
 
 .btn-outline:hover {
   background-color: var(--accent-gold);
-  color: #0b132b;
+  color: var(--bg-dark);
 }
 
 /* --- Hero Section (Home Page) --- */
@@ -359,7 +371,7 @@ a:hover {
 .filter-btn:hover,
 .filter-btn.active {
   background-color: var(--accent-gold);
-  color: #0b132b;
+  color: var(--bg-dark);
   border-color: var(--accent-gold);
   font-weight: 600;
 }
@@ -380,7 +392,7 @@ table {
 }
 
 thead {
-  background-color: #162447;
+  background-color: var(--bg-table-head);
 }
 
 th,
@@ -420,7 +432,7 @@ tbody tr:hover {
 
 .badge-challenging {
   background-color: rgba(248, 113, 113, 0.18);
-  color: #fca5a5;
+  color: var(--danger-light);
 }
 
 /* --- Form Layout (Booking Page) --- */
@@ -486,7 +498,7 @@ tbody tr:hover {
 }
 
 .error-msg {
-  color: #fca5a5;
+  color: var(--danger-light);
   font-size: 0.85rem;
   margin-top: 0.3rem;
   display: none;
@@ -504,7 +516,7 @@ tbody tr:hover {
 
 /* --- Footer --- */
 .site-footer {
-  background-color: #070d1f;
+  background-color: var(--bg-darker);
   border-top: 1px solid var(--border-subtle);
   padding: 1.6rem 0;
   text-align: center;
