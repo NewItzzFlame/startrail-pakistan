@@ -203,3 +203,26 @@ if (bookingForm) {
 });
 
 
+// Booking Date Validation - Issue #5
+const startDateInput = document.getElementById('travelDate');
+const endDateInput = document.getElementById('endDate');
+const bookingForm = document.getElementById('booking-form');
+
+if (bookingForm && startDateInput && endDateInput) {
+  const today = new Date().toISOString().split('T')[0];
+  startDateInput.min = today;
+  endDateInput.min = today;
+  startDateInput.addEventListener('change', () => {
+    endDateInput.min = startDateInput.value;
+  });
+  bookingForm.addEventListener('submit', (e) => {
+    const start = new Date(startDateInput.value);
+    const end = new Date(endDateInput.value);
+    const now = new Date();
+    now.setHours(0,0,0,0);
+    if (start < now || end <= start) {
+      e.preventDefault();
+      alert('End date must be after start date and start date cannot be in the past.');
+    }
+  });
+}
