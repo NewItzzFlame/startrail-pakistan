@@ -83,6 +83,7 @@
         <option value="Telescope + Accessories">Telescope + Accessories</option>
         <option value="No Rental">No Rental</option>
     </select>
+         <p class="error-msg" id="rental-error">Please select a rental option.</p>
 </div>
 
             <div class="form-group">
@@ -90,7 +91,11 @@
               <input type="date" id="travelDate" name="travelDate" required>             
               <p class="error-msg" id="date-error">Please choose a preferred start date.</p>
             </div>
-
+<div class="form-group">
+  <label for="endDate">Preferred End Date *</label>
+  <input type="date" id="endDate" name="endDate" required>
+  <p class="error-msg" id="end-date-error">End date must be after start date.</p>
+</div>
             <div class="form-group">
               <label for="travelers">Number of Travelers</label>
               <input type="number" id="travelers" name="travelers" min="1" max="15" value="1">
